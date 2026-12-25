@@ -1,0 +1,38 @@
+Başlangıç|Getting started
+site/index.md home Blood’a giriş|Introduction to Blood
+docs/guide/language.md code Dil temelleri|Language basics
+docs/guide/packages.md box Paketler|Packages
+docs/guide/testing.md flask Test yazma|Writing tests
+
+Dil rehberi|Language guide
+docs/guide/ownership.md shield Sahiplik ve bellek|Ownership and memory
+docs/guide/effects.md bolt Etkiler ve hatalar|Effects and errors
+docs/guide/bytes.md text Baytlar ve metin|Bytes and text
+docs/guide/concurrency.md branches Eşzamanlılık|Concurrency
+docs/guide/ui.md window Arayüzler|User interfaces
+docs/guide/perf.md speed Performans|Performance
+docs/guide/ffi.md link C ile etkileşim|C interoperability
+
+İyi uygulamalar|Best practices
+docs/guide/style.md pen Kod stili|Code style
+docs/guide/naming.md text İsimlendirme|Naming
+docs/guide/traps.md alert Sık yapılan hatalar|Common pitfalls
+docs/features/ownership-spec.md shield Sahiplik kuralları|Ownership rules
+
+Örnekler|Examples
+examples/README.md grid Örnek projeler|Example projects
+examples/c-library/README.md code C kütüphanesi|Calling a C library
+examples/c-host/README.md code C içinden Blood|Calling Blood from C
+examples/easyracer/README.md speed EasyRacer|EasyRacer
+examples/llm-gateway/README.md branches LLM ağ geçidi|LLM gateway
+
+Teknik referans|Technical reference
+docs/README.md book Geliştirici belgeleri|Developer docs
+docs/guide/README.md book Rehber dizini|Guide index
+docs/compiler-workflow.md box Derleyici|Compiler workflow
+docs/style.md pen Stil kılavuzu|Style guide
+docs/invariants.md shield Mimari kurallar|Architecture rules
+docs/blood-defaults.md grid Varsayılanlar|Runtime defaults
+docs/targets.md window Derleme hedefleri|Build targets
+docs/windows-bootstrap.md window Windows kurulumu|Windows setup
+docs/releasing.md box Sürüm yayınlama|Releasing

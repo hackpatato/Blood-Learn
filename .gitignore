@@ -1,0 +1,26 @@
+# Generated website
+/dist/
+
+# Local Go builds and test output
+/bloodlearn
+/bloodlearn.exe
+*.test
+/coverage.out
+/coverage.html
+
+# Local dependencies and caches
+node_modules/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/.aws/
+
+# Editor and operating system files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

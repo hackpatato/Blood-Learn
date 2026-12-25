@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · BloodLearn</title>
+<link rel="stylesheet" href="{{.Assets}}style.css">
+<script defer src="{{.Assets}}language.js"></script>
+<script defer src="content.js"></script>
+<script defer src="{{.Assets}}search.js"></script>
+<script defer src="{{.Assets}}app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+{{define "icon"}}<svg aria-hidden="true" class="icon"><use href="#i-{{.}}"/></svg>{{end}}
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M8 5l9 5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8Z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></symbol>
+<symbol id="i-branches" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 8v8q12 0 12-7"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2m3 0h.2"/></symbol>
+<symbol id="i-speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0ZM12 15l5-6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3l4 4L8 20Zm11-15 4 4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2 1 21h22ZM12 9v5m0 3v.1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</svg>
+<header><div class="bar">
+<button id="menu" aria-label="{{if .EN}}Menu{{else}}Menü{{end}}" aria-expanded="false">{{template "icon" "menu"}}</button>
+<a class="brand" href="index.html"><svg viewBox="0 0 32 38" width="30"><path fill="#ff485b" d="M16 0C14 9 2 16 2 24a14 14 0 0 0 28 0C30 16 21 8 16 0Z"/><path fill="#fff" d="M8 21q0 8 9 11C10 34 5 28 8 21Z"/></svg>Blood<span>Learn</span></a>
+<nav><a class="{{if not .Examples}}active{{end}}" href="index.html">{{if .EN}}Documentation{{else}}Dokümantasyon{{end}}</a><a class="{{if .Examples}}active{{end}}" href="examples-README.html">{{if .EN}}Examples{{else}}Örnekler{{end}}</a></nav>
+<button id="search" aria-label="{{if .EN}}Search{{else}}Ara{{end}}">{{template "icon" "search"}}<span>{{if .EN}}Search docs{{else}}Dokümanlarda ara{{end}}</span><kbd>Ctrl K</kbd></button>
+<a id="language" href="{{.Other}}" {{if .EN}}hreflang="tr" lang="tr" title="Türkçeye geç" aria-label="Türkçeye geç">TR{{else}}hreflang="en" lang="en" title="Switch to English" aria-label="Switch to English">EN{{end}}</a>
+<button id="theme" aria-label="{{if .EN}}Toggle theme{{else}}Temayı değiştir{{end}}">{{template "icon" "sun"}}</button>
+<a class="github" href="https://github.com/anomalyco/blood" aria-label="Blood GitHub"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.4-4.1-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.7 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .5.4.8 1.2.8 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a>
+</div></header>
+<div class="shell">
+<aside>{{range .Groups}}<h3>{{.Title}}</h3>{{range .Links}}
+<a href="{{.URL}}" {{if eq .URL $.URL}}aria-current="page"{{end}}>{{template "icon" .Icon}}{{.Title}}</a>{{end}}{{end}}</aside>
+<main>
+<div class="crumb"><a href="index.html" aria-label="{{if .EN}}Home{{else}}Ana sayfa{{end}}">{{template "icon" "home"}}</a> <b>›</b> {{.Group}} <b>›</b> <strong>{{.Title}}</strong></div>
+{{if eq .URL "index.html"}}<div class="hero"><h1>{{.Title}}</h1><p>{{if .EN}}Learn the Blood language and<br> write your first program.{{else}}Blood programlama dilini öğren ve<br> ilk programını yaz.{{end}}</p></div>{{end}}
+<article>{{.Content}}</article>
+<footer>{{if .Prev.URL}}<a href="{{.Prev.URL}}">← {{.Prev.Title}}</a>{{end}}{{if .Next.URL}}<a href="{{.Next.URL}}">{{.Next.Title}} →</a>{{end}}</footer>
+</main>
+<section id="toc"><h3>{{template "icon" "menu"}}{{if .EN}}On this page{{else}}Bu sayfada{{end}}</h3><div></div><a class="top" href="#">{{template "icon" "speed"}}{{if .EN}}Back to top{{else}}Başa dön{{end}} ↑</a></section>
+</div>
+<dialog><form method="dialog">{{template "icon" "search"}}<input aria-label="{{if .EN}}Search docs{{else}}Dokümanlarda ara{{end}}" placeholder="{{if .EN}}Search docs{{else}}Dokümanlarda ara{{end}}…" autofocus><button>Esc</button></form><div id="results"></div></dialog>
+</body></html>
